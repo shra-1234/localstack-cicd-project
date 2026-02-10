@@ -1,0 +1,19 @@
+name: LocalStack CI/CD
+
+on: [push]
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Build Lambda Docker Image
+        run: docker build -t lambda-local -f docker/Dockerfile.lambda .
+
+      - name: Run Infrastructure Script
+        run: |
+          chmod +x infra/create_resources.sh
+          ./infra/create_resources.sh
